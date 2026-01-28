@@ -12,14 +12,22 @@ import cartRoutes from './routes/cartRoutes';
 import orderRoutes from './routes/orderRoutes';
 import reviewRoutes from './routes/reviewRoutes';
 import productStatsRoutes from './routes/productStatsRoutes';
-
+import cors from "cors";
 dotenv.config();
 
 const app = express();
 
+
+
+
 // Middleware
 app.use(express.json());
+app.use(cors())
 
+app.use(cors({
+  origin: "http://localhost:5173", // Vite React port
+  credentials: true
+}));
 // Serve uploaded files
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 

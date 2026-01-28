@@ -74,7 +74,10 @@ const seedDatabase = async () => {
         category: category._id,
         vendorId: vendor._id,
         stock: Math.floor(Math.random() * 100),
-        inStock: true
+        inStock: true,
+        images: [
+          'https://mmi-global.com/wp-content/uploads/2020/05/default-product-image.jpg',
+        ]
       });
     }
 

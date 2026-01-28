@@ -51,11 +51,14 @@ const ProductSchema: Schema = new Schema(
     stock: {
       type: Number,
       default: 0,
-      min: [0, "Stock cannot be negative"]
+      min: [0, "Stock cannot be negative"],
     },
     images: [{
-      type: String
-    }]
+      type: String,
+       default:
+        "https://mmi-global.com/wp-content/uploads/2020/05/default-product-image.jpg"
+      
+    },]
   },
   { 
     timestamps: true 
