@@ -6,7 +6,8 @@
  */
 import { Request, Response } from 'express';
 import mongoose, { Model } from 'mongoose';
-import Product, { IProduct } from '../models/Product';
+import Product, { IProduct } from '../models/Product.js';
+import { deleteFile } from '../middleware/uploadMiddleware.js';
 
 const ProductModel = Product as Model<IProduct>;
 
@@ -478,7 +479,6 @@ export const deleteProduct = async (req: any, res: Response) => {
 
     // Delete product images if they exist
     if (product.images && product.images.length > 0) {
-      const { deleteFile } = await import('../middleware/uploadMiddleware.js');
       product.images.forEach(image => {
         deleteFile(image);
       });
@@ -563,7 +563,6 @@ export const uploadProductImages = async (req: any, res: Response) => {
 
     // Delete old images
     if (product.images && product.images.length > 0) {
-      const { deleteFile } = await import('../middleware/uploadMiddleware.js');
       product.images.forEach(image => {
         deleteFile(image);
       });
