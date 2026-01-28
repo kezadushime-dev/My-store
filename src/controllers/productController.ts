@@ -6,8 +6,8 @@
  */
 import { Request, Response } from 'express';
 import mongoose, { Model } from 'mongoose';
-import Product, { IProduct } from '../models/Product.js';
-import { deleteFile } from '../middleware/uploadMiddleware.js';
+import Product, { IProduct } from '../models/Product';
+import { deleteFile } from '../middleware/uploadMiddleware';
 
 const ProductModel = Product as Model<IProduct>;
 

@@ -12,7 +12,6 @@ import cartRoutes from './routes/cartRoutes';
 import orderRoutes from './routes/orderRoutes';
 import reviewRoutes from './routes/reviewRoutes';
 import productStatsRoutes from './routes/productStatsRoutes';
-import cors from "cors";
 
 dotenv.config();
 
@@ -26,11 +25,6 @@ app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 // Swagger documentation
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
-
-app.use(cors({
-  origin: "http://localhost:5173", // Vite React port
-  credentials: true
-}));
 
 
 // Database connection
