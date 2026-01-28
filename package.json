@@ -1,0 +1,47 @@
+{
+  "name": "links",
+  "version": "1.0.0",
+  "description": "E-Commerce API with Swagger",
+  "main": "src/server.ts",
+  "scripts": {
+    "dev": "nodemon src/server.ts",
+    "build": "tsc && echo Build complete",
+    "start": "node dist/server.js",
+    "seed": "ts-node src/scripts/seed.ts",
+    "seed:users": "ts-node -e \"import('./src/scripts/seed').then(m => m.seedUsers())\"",
+    "seed:products": "ts-node -e \"import('./src/scripts/seed').then(m => m.seedProducts())\"",
+    "seed:reviews": "ts-node -e \"import('./src/scripts/seed').then(m => m.seedReviews())\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@types/multer": "^2.0.0",
+    "@types/nodemailer": "^7.0.5",
+    "bcryptjs": "^2.4.3",
+    "cloudinary": "^2.9.0",
+    "dotenv": "^16.4.0",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.0.0",
+    "multer": "^2.0.2",
+    "nodemailer": "^7.0.12",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.0",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.5",
+    "@types/node": "^22.0.0",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.6",
+    "@types/uuid": "^10.0.0",
+    "nodemon": "^3.1.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
